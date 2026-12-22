@@ -1,0 +1,11 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Fg}" WindowStyle="None" ResizeMode="NoResize" Title="Claude accounts" Width="340" SizeToContent="Height" ShowInTaskbar="False" ShowActivated="False" Topmost="True" Focusable="False">
+  <DockPanel x:Name="Root" Margin="10">
+    <StackPanel DockPanel.Dock="Bottom"><Border Height="1" Background="{StaticResource Line}" Margin="0,8,0,10"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" TextBlock.FontSize="12" TextBlock.Foreground="{StaticResource Sub}">
+        <Border Style="{StaticResource Key}"><TextBlock Text=","/></Border><Border Style="{StaticResource Key}"><TextBlock Text="."/></Border><TextBlock Text="move" VerticalAlignment="Center" Margin="2,0,18,0"/>
+        <Border Style="{StaticResource Key}"><TextBlock x:Name="ActKey" Text="Enter"/></Border><TextBlock Text="switch" VerticalAlignment="Center" Margin="2,0,0,0"/>
+        <StackPanel x:Name="Cancel" Orientation="Horizontal" Margin="18,0,0,0"><Border Style="{StaticResource Key}"><TextBlock Text="Esc"/></Border><TextBlock Text="cancel" VerticalAlignment="Center" Margin="2,0,0,0"/></StackPanel>
+      </StackPanel></StackPanel>
+    <ListBox x:Name="List" Focusable="False" AutomationProperties.Name="Accounts"/>
+  </DockPanel>
+</Window>

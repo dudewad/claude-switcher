@@ -1,0 +1,59 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Fg}" WindowStyle="None" ResizeMode="NoResize" Title="Claude Switcher" Width="420" Height="570" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="14,12,14,14">
+    <DockPanel DockPanel.Dock="Top" x:Name="Bar" Background="Transparent" Margin="0,0,0,12">
+      <Button x:Name="CloseIt" DockPanel.Dock="Right" Style="{StaticResource Bare}" Content="&#xE8BB;" ToolTip="Close" AutomationProperties.Name="Close"/>
+      <Button x:Name="Shrink" DockPanel.Dock="Right" Style="{StaticResource Bare}" Content="&#xE921;" ToolTip="Minimize" AutomationProperties.Name="Minimize"/>
+      <Border CornerRadius="9" Background="{StaticResource Quiet}" Padding="3" HorizontalAlignment="Left"><StackPanel Orientation="Horizontal">
+        <RadioButton x:Name="AccountsTab" Content="Accounts" IsChecked="True"/><RadioButton x:Name="SettingsTab" Content="Settings"/>
+      </StackPanel></Border>
+    </DockPanel>
+    <Grid>
+      <DockPanel x:Name="Accounts">
+        <DockPanel DockPanel.Dock="Bottom">
+          <Button x:Name="Remove" DockPanel.Dock="Right" Content="Remove"/>
+          <Button x:Name="Rename" DockPanel.Dock="Right" Content="Rename" Margin="0,0,8,0"/>
+          <StackPanel Orientation="Horizontal"><Button x:Name="Open" Style="{StaticResource Primary}" Content="Switch" MinWidth="84" Margin="0,0,8,0"/><Button x:Name="Add" Content="Add account"/></StackPanel>
+        </DockPanel>
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Sub}" Margin="4,8,4,12" MinHeight="32"/>
+        <ListBox x:Name="List" AutomationProperties.Name="Accounts"/>
+      </DockPanel>
+      <StackPanel x:Name="Settings" Visibility="Collapsed" Margin="4,4,4,0">
+        <DockPanel>
+          <Button x:Name="HotkeyOff" DockPanel.Dock="Right" Content="Turn off" Margin="8,0,0,0"/>
+          <Button x:Name="HotkeyKeys" DockPanel.Dock="Right" MinWidth="150" AutomationProperties.Name="Keyboard shortcut"/>
+          <TextBlock Text="Shortcut" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock x:Name="HotkeyNote" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Sub}" Margin="0,10,0,12" MinHeight="34"/>
+        <CheckBox x:Name="OnRelease" Content="Switch when I let go, without Enter" Margin="0,0,0,14"/>
+        <Border Height="1" Background="{StaticResource Line}"/>
+        <DockPanel Margin="0,14,0,2">
+          <TextBlock x:Name="GlassValue" DockPanel.Dock="Right" Width="40" TextAlignment="Right"/>
+          <TextBlock Text="See-through background"/>
+        </DockPanel>
+        <Slider x:Name="GlassLevel" Minimum="0" Maximum="90" SmallChange="1" LargeChange="10" IsMoveToPointEnabled="True" AutomationProperties.Name="See-through background"/>
+        <TextBlock x:Name="GlassNote" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Warn}" Visibility="Collapsed" Text="Transparency effects are turned off in Windows Settings, under Personalization, Colors."/>
+        <Border Height="1" Background="{StaticResource Line}" Margin="0,12,0,0"/>
+        <CheckBox x:Name="ShowToast" Content="Show a message after switching" Margin="0,14,0,10"/>
+        <StackPanel x:Name="ToastPlace" Margin="0,0,0,14">
+          <StackPanel Orientation="Horizontal">
+            <CheckBox x:Name="ToastTop" Style="{StaticResource Pick}" Content="Top"/>
+            <CheckBox x:Name="ToastBottom" Style="{StaticResource Pick}" Content="Bottom"/>
+            <CheckBox x:Name="ToastLeft" Style="{StaticResource Pick}" Content="Left"/>
+            <CheckBox x:Name="ToastRight" Style="{StaticResource Pick}" Content="Right"/>
+            <CheckBox x:Name="ToastCenter" Style="{StaticResource Pick}" Content="Center" Margin="0"/>
+          </StackPanel>
+          <TextBlock x:Name="ToastWhere" FontSize="12" Foreground="{StaticResource Sub}" Margin="0,8,0,0"/>
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="Show for" VerticalAlignment="Center"/>
+            <TextBox x:Name="ToastSeconds" Width="56" MaxLength="4" TextAlignment="Center" Margin="10,0" AutomationProperties.Name="Seconds to show the message"/>
+            <TextBlock x:Name="ToastSecondsNote" Text="seconds" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+        <Border Height="1" Background="{StaticResource Line}"/>
+        <CheckBox x:Name="KeepInTray" Content="Keep in the system tray when closed" Margin="0,14"/>
+        <Border Height="1" Background="{StaticResource Line}"/>
+        <CheckBox x:Name="AtStart" Content="Start with Windows" Margin="0,14"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

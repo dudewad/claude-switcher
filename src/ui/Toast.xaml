@@ -1,0 +1,10 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Fg}" WindowStyle="None" ResizeMode="NoResize"
+        Title="Claude Switcher message" SizeToContent="WidthAndHeight" MinWidth="250" MaxWidth="400" ShowInTaskbar="False" ShowActivated="False" Topmost="True" Focusable="False">
+  <DockPanel Margin="14,12,20,12">
+    <Border x:Name="Mark" Width="36" Height="36" CornerRadius="10"><TextBlock x:Name="Initial" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+      <TextBlock Text="Switched to Claude profile" FontSize="12" Foreground="{StaticResource Sub}"/>
+      <TextBlock x:Name="Who" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+  </DockPanel>
+</Window>
